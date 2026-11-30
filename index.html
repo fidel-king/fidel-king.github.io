@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Fidel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout : colonne éditoriale alignée à gauche, bandes de sections séparées par un fil "cours d'eau" ; données terrain en mono comme signature. */
+:root{
+  --bg:#f3f6f7;
+  --surface:#ffffff;
+  --ink:#10232b;
+  --muted:#4f6670;
+  --line:#d3dee2;
+  --river:#0b5d7a;      /* bleu Niger */
+  --ochre:#c27a12;      /* latérite / accent */
+  --river-soft:#e1eef3;
+  --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c171c; --surface:#122229; --ink:#e6eff2; --muted:#9bb2bb; --line:#24404a;
+    --river:#5fb8d6; --ochre:#e6a443; --river-soft:#16313b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c171c; --surface:#122229; --ink:#e6eff2; --muted:#9bb2bb; --line:#24404a;
+  --river:#5fb8d6; --ochre:#e6a443; --river-soft:#16313b; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:18px;line-height:1.6}
+html[data-lang="fr"] .en, html[data-lang="en"] .fr{display:none}
+a{color:var(--river)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Barre de navigation */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font-family:var(--font-display);font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.brand b{color:var(--ochre)}
+nav.links{display:flex;gap:18px;margin-left:auto;font-size:.95rem}
+nav.links a{color:var(--muted);text-decoration:none}
+nav.links a:hover{color:var(--river)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:600 .8rem var(--font-mono);background:none;border:0;color:var(--muted);padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--river);color:var(--bg)}
+@media (max-width:760px){nav.links{display:none}.lang{margin-left:auto}}
+
+/* En-tête */
+.hero{padding:64px 0 48px}
+.hero .kicker{font:600 .85rem var(--font-mono);color:var(--ochre);letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;margin:14px 0 18px;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--river)}
+.hero .lead{max-width:62ch;color:var(--muted);font-size:1.15rem}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.roles span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;font-size:.92rem;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--river)}
+.btn.primary{background:var(--river);color:var(--bg)}
+.btn.ghost{color:var(--river)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:48px}
+.stat{background:var(--surface);padding:20px}
+.stat .n{font:600 1.9rem var(--font-mono);color:var(--river)}
+.stat .l{font-size:.92rem;color:var(--muted);line-height:1.35;margin-top:4px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* Fil de rivière entre sections */
+.river{height:22px;margin:0;background:
+  radial-gradient(circle at 10px 22px, transparent 9px, var(--line) 10px, transparent 11px) 0 0/40px 22px repeat-x;opacity:.9}
+
+section.band{padding:64px 0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:32px}
+.head .tag{font:600 .8rem var(--font-mono);color:var(--ochre)}
+.head p{flex-basis:100%;color:var(--muted);max-width:62ch}
+
+/* À propos */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about .txt{display:flex;flex-direction:column;gap:16px;max-width:62ch}
+.aside{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.aside dt{font:600 .75rem var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.aside dd{margin:2px 0 0;font-weight:600}
+.aside dl{margin:0;display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+
+/* Cartes projets */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--river)}
+.card.research{border-top-color:var(--ochre)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font:600 .72rem var(--font-mono);padding:3px 9px;border-radius:999px;background:var(--river-soft);color:var(--river)}
+.chip.st-live{background:color-mix(in srgb,#2e8b57 18%,transparent);color:#2e8b57}
+.chip.st-proto{background:color-mix(in srgb,var(--ochre) 18%,transparent);color:var(--ochre)}
+.card p{color:var(--muted);font-size:1rem}
+.card .stack{font:400 .8rem var(--font-mono);color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+.card.wide{grid-column:1/-1}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.shots figcaption{font-size:.9rem;color:var(--muted)}
+.shot{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.finding{background:var(--river-soft);border-left:3px solid var(--river);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.97rem;color:var(--ink)}
+
+/* Bandeau données terrain */
+.datastrip{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;padding:16px 20px;background:var(--surface);border:1px dashed var(--line);border-radius:10px}
+.datastrip div{display:flex;flex-direction:column}
+.datastrip .k{font:600 .7rem var(--font-mono);color:var(--muted);text-transform:uppercase}
+.datastrip .v{font:600 1.1rem var(--font-mono);color:var(--ink)}
+
+/* Formations */
+.trainings{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.train{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.train .dur{font:600 .8rem var(--font-mono);color:var(--ochre)}
+.train ul{margin:0;padding-left:18px;color:var(--muted);font-size:.97rem}
+@media (max-width:900px){.trainings{grid-template-columns:1fr}}
+.extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.extra span{background:var(--surface);border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-size:.95rem}
+
+/* Compétences */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.skill h3{font-size:1rem;margin-bottom:10px;color:var(--river)}
+.skill ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skill li{font:400 .85rem var(--font-mono);border:1px solid var(--line);background:var(--surface);padding:4px 10px;border-radius:6px}
+
+/* Parcours */
+.timeline{display:flex;flex-direction:column;border-left:2px solid var(--line);margin-left:8px}
+.step{position:relative;padding:0 0 26px 28px}
+.step::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--river)}
+.step.now::before{background:var(--ochre);border-color:var(--ochre)}
+.step .when{font:600 .78rem var(--font-mono);color:var(--muted);text-transform:uppercase}
+.step p{color:var(--muted);font-size:1rem;max-width:62ch}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.langs{display:flex;flex-direction:column;gap:12px}
+.lg{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--river);border-radius:99px}
+.lg small{grid-column:2;color:var(--muted);margin-top:-8px;font-size:.85rem}
+
+/* Contact */
+.contact{background:var(--river);color:var(--bg);border-radius:16px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px}
+.contact h2{color:var(--bg)}
+.contact p{opacity:.9;margin-top:12px;max-width:50ch}
+.contact ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.contact li{display:flex;flex-direction:column}
+.contact .k{font:600 .72rem var(--font-mono);text-transform:uppercase;opacity:.75}
+.contact a{color:var(--bg);font-weight:700}
+.todo{border-bottom:2px dashed currentColor;opacity:.85}
+@media (max-width:760px){.contact{grid-template-columns:1fr;padding:28px}}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:70px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil">Fidel<b>.</b></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#apropos"><span class="fr">À propos</span><span class="en">About</span></a>
+      <a href="#recherche"><span class="fr">Recherche</span><span class="en">Research</span></a>
+      <a href="#logiciels"><span class="fr">Logiciels</span><span class="en">Software</span></a>
+      <a href="#formations"><span class="fr">Formations</span><span class="en">Training</span></a>
+      <a href="#parcours"><span class="fr">Parcours</span><span class="en">Background</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" id="btn-fr" data-set="fr" aria-pressed="true">FR</button>
+      <button type="button" id="btn-en" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="accueil">
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Kankan · Haute-Guinée · <span class="fr">Guinée</span><span class="en">Guinea</span></div>
+      <h1>
+        <span class="fr">L'eau, les données et le code au service de <em>Kankan</em>.</span>
+        <span class="en">Water, data and code working for <em>Kankan</em>.</span>
+      </h1>
+      <p class="lead">
+        <span class="fr">Je suis Fidel, ingénieur Eau et Assainissement et doctorant. J'étudie la qualité de l'eau et la gestion des déchets en Haute-Guinée, je développe des logiciels pour des entreprises et des écoles locales, et je forme des professionnels avec EGUIFEP.</span>
+        <span class="en">I'm Fidel, a Water and Sanitation Engineer and doctoral researcher. I study water quality and waste management in Upper Guinea, build software for local businesses and schools, and train professionals through EGUIFEP.</span>
+      </p>
+      <div class="roles">
+        <span class="fr">Ingénieur Eau &amp; Assainissement</span><span class="en">Water &amp; Sanitation Engineer</span>
+        <span class="fr">Chercheur doctorant</span><span class="en">Doctoral researcher</span>
+        <span class="fr">Développeur &amp; data</span><span class="en">Developer &amp; data</span>
+        <span class="fr">Formateur</span><span class="en">Trainer</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#contact"><span class="fr">Me contacter</span><span class="en">Get in touch</span></a>
+        <a class="btn ghost" href="#logiciels"><span class="fr">Voir mes projets</span><span class="en">See my projects</span></a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="n">2 571</div><div class="l"><span class="fr">ménages enquêtés sur les déchets à Kankan</span><span class="en">households surveyed on waste in Kankan</span></div></div>
+        <div class="stat"><div class="n">24</div><div class="l"><span class="fr">sites d'eau de surface échantillonnés, bassin du Niger</span><span class="en">surface-water sites sampled, Niger basin</span></div></div>
+        <div class="stat"><div class="n">10+</div><div class="l"><span class="fr">applications et sites web développés</span><span class="en">apps and websites built</span></div></div>
+        <div class="stat"><div class="n">3</div><div class="l"><span class="fr">formations complètes conçues pour EGUIFEP</span><span class="en">full training courses designed for EGUIFEP</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="river" aria-hidden="true"></div>
+
+  <!-- À PROPOS -->
+  <section class="band" id="apropos">
+    <div class="wrap">
+      <div class="head"><span class="tag">01</span><h2><span class="fr">À propos</span><span class="en">About</span></h2></div>
+      <div class="about">
+        <div class="txt">
+          <p>
+            <span class="fr">Chimiste de formation, j'ai obtenu un Master en Ingénierie de l'Eau et de l'Assainissement à l'INE (Université d'Abomey-Calavi, Bénin). Je travaille depuis plusieurs années avec le Laboratoire Régional Qualité des Eaux de Kankan (LARQEK) et le SNAPE, sur le terrain comme au laboratoire.</span>
+            <span class="en">Trained as a chemist, I hold a Master's in Water Engineering and Sanitation from INE (University of Abomey-Calavi, Benin). For several years I have worked with the Kankan Regional Water Quality Laboratory (LARQEK) and SNAPE, both in the field and in the lab.</span>
+          </p>
+          <p>
+            <span class="fr">Ma recherche doctorale porte sur la gestion des déchets ménagers et l'accès à l'eau potable à Kankan. J'y associe enquêtes KoboToolbox, analyse statistique en Python et R, et cartographie QGIS.</span>
+            <span class="en">My doctoral research focuses on household waste management and drinking-water access in Kankan. I combine KoboToolbox surveys, statistical analysis in Python and R, and QGIS mapping.</span>
+          </p>
+          <p>
+            <span class="fr">J'enseigne à l'Université Julius Nyérére de Kankan et je dirige EGUIFEP, une entreprise de formation professionnelle. Mon objectif : approfondir ma recherche dans le domaine de l'eau, puis ouvrir un cabinet de conseil en Guinée.</span>
+            <span class="en">I teach at Julius Nyerere University of Kankan and run EGUIFEP, a professional training company. My goal is to deepen my research in the water sector, then open a consulting firm in Guinea.</span>
+          </p>
+        </div>
+        <aside class="aside">
+          <dl>
+            <div><dt><span class="fr">Basé à</span><span class="en">Based in</span></dt><dd>Kankan, Haute-Guinée</dd></div>
+            <div><dt><span class="fr">Domaines</span><span class="en">Fields</span></dt><dd><span class="fr">WASH · qualité de l'eau · déchets · data</span><span class="en">WASH · water quality · waste · data</span></dd></div>
+            <div><dt><span class="fr">Affiliations</span><span class="en">Affiliations</span></dt><dd>UJNK · LARQEK · SNAPE · EGUIFEP</dd></div>
+            <div><dt><span class="fr">Accréditation</span><span class="en">Credential</span></dt><dd>ISO/IEC 17025 (LARQEK)</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="river" aria-hidden="true"></div>
+
+  <!-- RECHERCHE -->
+  <section class="band" id="recherche">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">02</span>
+        <h2><span class="fr">Recherche</span><span class="en">Research</span></h2>
+        <p><span class="fr">Des questions de terrain à Kankan, traitées avec des données solides et des méthodes reproductibles.</span><span class="en">Field questions from Kankan, answered with solid data and reproducible methods.</span></p>
+      </div>
+      <div class="grid">
+        <article class="card research">
+          <div class="meta"><span class="chip"><span class="fr">Thèse de doctorat</span><span class="en">PhD thesis</span></span><span class="chip st-proto"><span class="fr">En cours</span><span class="en">Ongoing</span></span></div>
+          <h3><span class="fr">Gestion des déchets solides ménagers à Kankan</span><span class="en">Household solid waste management in Kankan</span></h3>
+          <p><span class="fr">Enquête de terrain auprès de 2 571 ménages (65 variables), puis phase de pesée et de caractérisation des déchets. Construction d'un indice composite de risque environnemental (IRED) et cartographie des résultats.</span><span class="en">Field survey of 2,571 households (65 variables), followed by waste weighing and characterisation. Development of a composite environmental risk index (IRED) and mapping of results.</span></p>
+          <div class="stack">KoboToolbox · Power Query · Python (pandas, rapidfuzz) · QGIS</div>
+        </article>
+        <article class="card research">
+          <div class="meta"><span class="chip">WASH</span><span class="chip st-live"><span class="fr">Chapitre achevé</span><span class="en">Chapter complete</span></span></div>
+          <h3><span class="fr">Traitement de l'eau à domicile à Kankan-Centre</span><span class="en">Household water treatment in Kankan-Centre</span></h3>
+          <p><span class="fr">Étude des comportements de traitement de l'eau de boisson dans les ménages.</span><span class="en">Study of drinking-water treatment behaviour in households.</span></p>
+          <div class="finding"><span class="fr">Résultat clé : l'accès à une source d'eau améliorée réduit paradoxalement la pratique du traitement à domicile.</span><span class="en">Key finding: access to an improved water source paradoxically reduces household treatment.</span></div>
+          <div class="stack">R · <span class="fr">statistiques</span><span class="en">statistics</span> · KoboCollect</div>
+        </article>
+        <article class="card research">
+          <div class="meta"><span class="chip">LARQEK</span><span class="chip st-live">2026</span></div>
+          <h3><span class="fr">Qualité des eaux de surface en Haute-Guinée</span><span class="en">Surface water quality in Upper Guinea</span></h3>
+          <p><span class="fr">Campagne d'échantillonnage du 14 juillet au 3 août 2026 : 24 sites, 13 cours d'eau, 9 préfectures. Tableau de bord d'analyse statistique, ACP et cartographie.</span><span class="en">Sampling campaign from 14 July to 3 August 2026: 24 sites, 13 rivers, 9 prefectures. Statistical dashboard with PCA and mapping.</span></p>
+          <div class="stack">Dash · Plotly · <span class="fr">ACP</span><span class="en">PCA</span> · clustering</div>
+        </article>
+        <article class="card research">
+          <div class="meta"><span class="chip"><span class="fr">Énergie</span><span class="en">Energy</span></span><span class="chip st-proto"><span class="fr">Proposition</span><span class="en">Proposal</span></span></div>
+          <h3><span class="fr">Micro-centrale de biogaz à partir des déchets alimentaires</span><span class="en">Biogas micro-plant from food waste</span></h3>
+          <p><span class="fr">Modèle de micro-centrale alimentée par les déchets des marchés et restaurants de Kankan, avec des outils numériques pour l'optimisation et le suivi énergétique.</span><span class="en">A micro-plant fed by waste from Kankan's markets and restaurants, with digital tools for optimisation and energy monitoring.</span></p>
+          <div class="stack"><span class="fr">Valorisation des déchets · suivi numérique</span><span class="en">Waste-to-energy · digital monitoring</span></div>
+        </article>
+      </div>
+
+      <div class="datastrip" aria-label="Campagne LARQEK 2026">
+        <div><span class="k"><span class="fr">Campagne</span><span class="en">Campaign</span></span><span class="v">14/07 → 03/08/2026</span></div>
+        <div><span class="k"><span class="fr">pH moyen</span><span class="en">Mean pH</span></span><span class="v">7,79</span></div>
+        <div><span class="k"><span class="fr">Conductivité</span><span class="en">Conductivity</span></span><span class="v">70,1 µS/cm</span></div>
+        <div><span class="k"><span class="fr">Turbidité</span><span class="en">Turbidity</span></span><span class="v">137,9 NTU</span></div>
+        <div><span class="k"><span class="fr">Température</span><span class="en">Temperature</span></span><span class="v">27,2 °C</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="river" aria-hidden="true"></div>
+
+  <!-- LOGICIELS -->
+  <section class="band" id="logiciels">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">03</span>
+        <h2><span class="fr">Logiciels &amp; applications</span><span class="en">Software &amp; apps</span></h2>
+        <p><span class="fr">Des outils conçus pour des besoins réels en Guinée : écoles, commerces, laboratoires et citoyens.</span><span class="en">Tools built for real needs in Guinea: schools, businesses, labs and citizens.</span></p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="meta"><span class="chip">SaaS</span><span class="chip st-proto"><span class="fr">En développement</span><span class="en">In development</span></span></div>
+          <h3>EduManage Pro</h3>
+          <p><span class="fr">Logiciel de gestion scolaire multi-écoles adapté au système guinéen (primaire, collège, lycée et séries), avec module de paie du personnel.</span><span class="en">Multi-school management software adapted to the Guinean system (primary, middle and high school tracks), with a staff payroll module.</span></p>
+          <div class="stack">Django · HTMX</div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip"><span class="fr">Client</span><span class="en">Client</span></span><span class="chip st-proto"><span class="fr">Prototype</span><span class="en">Prototype</span></span></div>
+          <h3>StarGescon</h3>
+          <p><span class="fr">Gestion de stock pour Africa Star Trading &amp; Services (Kankan) : stock, ventes et factures, achats et fournisseurs, clients et crédits, en réseau local.</span><span class="en">Inventory management for Africa Star Trading &amp; Services (Kankan): stock, sales and invoices, purchasing, customers and credit, on a local network.</span></p>
+          <div class="stack">Python · <span class="fr">réseau local</span><span class="en">LAN</span></div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Web app</span><span class="chip st-live"><span class="fr">Fonctionnel</span><span class="en">Working</span></span></div>
+          <h3>StatFlow</h3>
+          <p><span class="fr">Application d'analyse statistique dans le navigateur : statistiques descriptives, régression, tests d'hypothèses, ANOVA, corrélations, k-means et ACP.</span><span class="en">In-browser statistical analysis app: descriptive statistics, regression, hypothesis tests, ANOVA, correlations, k-means and PCA.</span></p>
+          <div class="stack">JavaScript · <span class="fr">100 % côté client</span><span class="en">fully client-side</span></div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip"><span class="fr">Civic tech</span><span class="en">Civic tech</span></span><span class="chip st-proto"><span class="fr">Prototype</span><span class="en">Prototype</span></span></div>
+          <h3>KankanPropre</h3>
+          <p><span class="fr">Application de signalement et de cartographie des dépôts de déchets à Kankan, pour aider la ville et les habitants à agir plus vite.</span><span class="en">An app to report and map waste dumps in Kankan, helping the city and residents act faster.</span></p>
+          <div class="stack">Django · <span class="fr">cartographie</span><span class="en">mapping</span></div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">Mobile</span><span class="chip st-proto"><span class="fr">En conception</span><span class="en">In design</span></span></div>
+          <h3><span class="fr">Mon premier grand livre</span><span class="en">Mon premier grand livre (app)</span></h3>
+          <p><span class="fr">Application d'apprentissage de la parole et de la lecture pour les enfants de moins de 7 ans, tirée de mon propre manuel.</span><span class="en">A speech and reading app for children under 7, based on my own textbook.</span></p>
+          <div class="stack">Flutter</div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip">IA</span><span class="chip st-proto"><span class="fr">En cours</span><span class="en">Ongoing</span></span></div>
+          <h3><span class="fr">Reconnaissance des émotions faciales</span><span class="en">Facial emotion recognition</span></h3>
+          <p><span class="fr">Modèle de deep learning en vision par ordinateur qui identifie les émotions sur des visages.</span><span class="en">A computer-vision deep learning model that identifies emotions on faces.</span></p>
+          <div class="stack">Python · deep learning</div>
+        </article>
+        <article class="card wide">
+          <div class="meta"><span class="chip">Web</span><span class="chip st-live"><span class="fr">En ligne</span><span class="en">Live</span></span></div>
+          <h3><span class="fr">Sites web institutionnels</span><span class="en">Institutional websites</span></h3>
+          <p><span class="fr">Sites conçus et développés de A à Z, en ligne et bilingues pour certains.</span><span class="en">Sites designed and built end to end, live and in some cases bilingual.</span></p>
+          <div class="shots">
+            <figure>
+              <a href="https://gceguinee.com/" class="shot"><img src="assets/gceguinee.jpg" width="900" height="429" alt="Page d'accueil de gceguinee.com"></a>
+              <figcaption><a href="https://gceguinee.com/">gceguinee.com</a> · Global Construction et Énergie SARL · WordPress</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><img src="assets/larqek.jpg" width="900" height="437" alt="Page d'accueil du site du LARQEK"></div>
+              <figcaption>LARQEK · <span class="fr">Laboratoire Régional Qualité des Eaux de Kankan · site bilingue FR/EN</span><span class="en">Kankan Regional Water Quality Laboratory · bilingual FR/EN site</span></figcaption>
+            </figure>
+          </div>
+          <p><span class="fr">Aussi : <a href="https://www.eguifep.com/">eguifep.com</a> (WordPress) et le site de Sow Technologie (en cours).</span><span class="en">Also: <a href="https://www.eguifep.com/">eguifep.com</a> (WordPress) and the Sow Technologie site (in progress).</span></p>
+          <div class="stack">WordPress · Elementor · HTML/CSS/JS · Leaflet</div>
+        </article>
+        <article class="card">
+          <div class="meta"><span class="chip"><span class="fr">Gestion</span><span class="en">Business</span></span><span class="chip st-live"><span class="fr">Livré</span><span class="en">Delivered</span></span></div>
+          <h3><span class="fr">Outils de gestion sur mesure</span><span class="en">Custom business tools</span></h3>
+          <p><span class="fr">Gestion des commandes et facturation (Django), système de suivi des présences (Excel + VBA, Python) et outil de gestion commerciale pour EGUIFEP.</span><span class="en">Order management and invoicing (Django), an attendance tracking system (Excel + VBA, Python) and a sales management tool for EGUIFEP.</span></p>
+          <div class="stack">Django · Excel/VBA · openpyxl</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="river" aria-hidden="true"></div>
+
+  <!-- FORMATIONS -->
+  <section class="band" id="formations">
+    <div class="wrap">
+      <div class="head">
+        <span class="tag">04</span>
+        <h2><span class="fr">Formation &amp; enseignement</span><span class="en">Training &amp; teaching</span></h2>
+        <p><span class="fr">Avec EGUIFEP, je conçois et j'anime des formations pratiques. Ma méthode : 20 % de théorie, 80 % de pratique.</span><span class="en">Through EGUIFEP I design and deliver hands-on courses. My method: 20% theory, 80% practice.</span></p>
+      </div>
+      <div class="trainings">
+        <article class="train">
+          <span class="dur"><span class="fr">5 modules + projet final</span><span class="en">5 modules + final project</span></span>
+          <h3><span class="fr">Analyse de données avec Python</span><span class="en">Data Analysis with Python</span></h3>
+          <ul>
+            <li><span class="fr">De l'importation des données aux modèles prédictifs</span><span class="en">From importing data to predictive models</span></li>
+            <li><span class="fr">Module préparatoire de programmation scientifique</span><span class="en">Preparatory scientific programming module</span></li>
+            <li><span class="fr">Cas pratiques sur jeux de données réels</span><span class="en">Case studies on real datasets</span></li>
+          </ul>
+        </article>
+        <article class="train">
+          <span class="dur"><span class="fr">14 chapitres · manuel de 70 pages</span><span class="en">14 chapters · 70-page manual</span></span>
+          <h3><span class="fr">Intelligence artificielle pour tous</span><span class="en">AI for Everyone</span></h3>
+          <ul>
+            <li><span class="fr">Pour les non-techniciens : enseignants, médecins, entrepreneurs</span><span class="en">For non-technical people: teachers, doctors, entrepreneurs</span></li>
+            <li><span class="fr">Méthode de prompt EGUIFEP « C.O.N.T.E.X.T.E. »</span><span class="en">EGUIFEP "C.O.N.T.E.X.T.E." prompting method</span></li>
+            <li><span class="fr">Bibliothèque de plus de 100 prompts</span><span class="en">Library of 100+ prompts</span></li>
+          </ul>
+        </article>
+        <article class="train">
+          <span class="dur"><span class="fr">25 h · 9 modules</span><span class="en">25 h · 9 modules</span></span>
+          <h3><span class="fr">Cartographie environnementale avec QGIS</span><span class="en">Environmental Mapping with QGIS</span></h3>
+          <ul>
+            <li><span class="fr">SIG, systèmes de coordonnées (UTM 29N), raster</span><span class="en">GIS, coordinate systems (UTM 29N), raster</span></li>
+            <li><span class="fr">Analyse spatiale environnementale</span><span class="en">Environmental spatial analysis</span></li>
+            <li><span class="fr">Support complet de 34 pages</span><span class="en">Full 34-page course manual</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="extra">
+        <span><span class="fr">Cours sur la gestion des boues de vidange (UJNK)</span><span class="en">Faecal sludge management course (UJNK)</span></span>
+        <span><span class="fr">Méthodologie de la recherche</span><span class="en">Research methodology</span></span>
+        <span><span class="fr">Pollution de l'air pour lycéens</span><span class="en">Air pollution for high-school students</span></span>
+        <span><span class="fr">Auteur du manuel « Mon premier grand livre »</span><span class="en">Author of the textbook "Mon premier grand livre"</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="river" aria-hidden="true"></div>
+
+  <!-- COMPÉTENCES -->
+  <section class="band" id="competences">
+    <div class="wrap">
+      <div class="head"><span class="tag">05</span><h2><span class="fr">Compétences</span><span class="en">Skills</span></h2></div>
+      <div class="skills">
+        <div class="skill"><h3><span class="fr">Eau &amp; environnement</span><span class="en">Water &amp; environment</span></h3><ul><li>WASH</li><li><span class="fr">Analyses physico-chimiques</span><span class="en">Physico-chemical analysis</span></li><li><span class="fr">Microbiologie de l'eau</span><span class="en">Water microbiology</span></li><li>ISO/IEC 17025</li><li><span class="fr">Déchets solides</span><span class="en">Solid waste</span></li><li><span class="fr">Boues de vidange</span><span class="en">Faecal sludge</span></li></ul></div>
+        <div class="skill"><h3><span class="fr">Données &amp; statistiques</span><span class="en">Data &amp; statistics</span></h3><ul><li>Python · pandas</li><li>R</li><li>Power Query</li><li><span class="fr">ACP · clustering</span><span class="en">PCA · clustering</span></li><li>Dash · Plotly</li><li>Excel · VBA</li></ul></div>
+        <div class="skill"><h3><span class="fr">Terrain &amp; SIG</span><span class="en">Field &amp; GIS</span></h3><ul><li>KoboToolbox</li><li>KoboCollect</li><li>QGIS</li><li>ArcGIS</li><li><span class="fr">Encadrement d'enquêteurs</span><span class="en">Enumerator supervision</span></li></ul></div>
+        <div class="skill"><h3><span class="fr">Développement</span><span class="en">Development</span></h3><ul><li>Django</li><li>HTMX</li><li>JavaScript</li><li>Flutter</li><li>WordPress</li><li>Node.js</li><li>Deep learning</li></ul></div>
+        <div class="skill"><h3><span class="fr">Rédaction &amp; pédagogie</span><span class="en">Writing &amp; teaching</span></h3><ul><li>LaTeX · Beamer</li><li><span class="fr">Rapports scientifiques</span><span class="en">Scientific reports</span></li><li><span class="fr">Supports de cours</span><span class="en">Course materials</span></li><li><span class="fr">Protocoles de recherche</span><span class="en">Research protocols</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="river" aria-hidden="true"></div>
+
+  <!-- PARCOURS -->
+  <section class="band" id="parcours">
+    <div class="wrap">
+      <div class="head"><span class="tag">06</span><h2><span class="fr">Parcours</span><span class="en">Background</span></h2></div>
+      <div class="two">
+        <div class="timeline">
+          <div class="step now">
+            <span class="when"><span class="fr">Aujourd'hui</span><span class="en">Now</span></span>
+            <h3><span class="fr">Doctorant · Ingénieur Eau et Assainissement</span><span class="en">Doctoral researcher · Water &amp; Sanitation Engineer</span></h3>
+            <p><span class="fr">Recherche sur les déchets et l'eau à Kankan ; enseignant à l'UJNK ; dirigeant d'EGUIFEP.</span><span class="en">Research on waste and water in Kankan; lecturer at UJNK; head of EGUIFEP.</span></p>
+          </div>
+          <div class="step">
+            <span class="when"><span class="fr">Laboratoire</span><span class="en">Laboratory</span></span>
+            <h3>LARQEK · SNAPE</h3>
+            <p><span class="fr">Analyses de qualité des eaux, campagnes d'échantillonnage, accréditation ISO/IEC 17025.</span><span class="en">Water quality analysis, sampling campaigns, ISO/IEC 17025 credential.</span></p>
+          </div>
+          <div class="step">
+            <span class="when">Master</span>
+            <h3><span class="fr">Ingénierie de l'Eau et de l'Assainissement</span><span class="en">Water Engineering and Sanitation</span></h3>
+            <p>INE · <span class="fr">Université d'Abomey-Calavi, Bénin</span><span class="en">University of Abomey-Calavi, Benin</span></p>
+          </div>
+          <div class="step">
+            <span class="when"><span class="fr">Licence</span><span class="en">Bachelor's</span></span>
+            <h3><span class="fr">Chimie</span><span class="en">Chemistry</span></h3>
+            <p><span class="fr">Université Julius Nyérére de Kankan</span><span class="en">Julius Nyerere University of Kankan</span></p>
+          </div>
+          <div class="step">
+            <span class="when">Certifications</span>
+            <h3>Python · R</h3>
+            <p>FORCE-N / <span class="fr">Université Cheikh Hamidou Kane</span><span class="en">Cheikh Hamidou Kane University</span> · Cabinet STAT PLUS</p>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:18px"><span class="fr">Langues</span><span class="en">Languages</span></h3>
+          <div class="langs">
+            <div class="lg"><span><span class="fr">Français</span><span class="en">French</span></span><div class="bar"><i style="width:100%"></i></div><small><span class="fr">Langue de travail</span><span class="en">Working language</span></small></div>
+            <div class="lg"><span>Malinké</span><div class="bar"><i style="width:100%"></i></div><small><span class="fr">Langue maternelle</span><span class="en">Native</span></small></div>
+            <div class="lg"><span>Kpèllé</span><div class="bar"><i style="width:85%"></i></div><small><span class="fr">Courant</span><span class="en">Fluent</span></small></div>
+            <div class="lg"><span>Kissi</span><div class="bar"><i style="width:85%"></i></div><small><span class="fr">Courant</span><span class="en">Fluent</span></small></div>
+            <div class="lg"><span><span class="fr">Anglais</span><span class="en">English</span></span><div class="bar"><i style="width:45%"></i></div><small><span class="fr">En apprentissage</span><span class="en">Improving</span></small></div>
+          </div>
+          <p style="margin-top:20px;color:var(--muted);font-size:1rem"><span class="fr">Mes langues locales sont un atout pour les enquêtes de terrain et le travail avec les communautés.</span><span class="en">My local languages are an asset for field surveys and community work.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2><span class="fr">Travaillons ensemble</span><span class="en">Let's work together</span></h2>
+          <p><span class="fr">Projet de recherche, étude de qualité de l'eau, logiciel sur mesure ou formation pour votre équipe : écrivez-moi.</span><span class="en">Research project, water quality study, custom software or training for your team: write to me.</span></p>
+        </div>
+        <ul>
+          <li><span class="k">Email</span><a href="mailto:kpoghomoufidel@eguifep.com">kpoghomoufidel@eguifep.com</a></li>
+          <li><span class="k"><span class="fr">Téléphone / WhatsApp</span><span class="en">Phone / WhatsApp</span></span><a href="https://wa.me/224623168824">+224 623 16 88 24</a></li>
+          <li><span class="k">EGUIFEP</span><a href="https://www.eguifep.com/">www.eguifep.com</a></li>
+          <li><span class="k"><span class="fr">Localisation</span><span class="en">Location</span></span><span>Kankan, Haute-Guinée</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Fidel Kpoghomou · Kankan · <span class="fr">Former • Expertiser • Accompagner • Performer</span><span class="en">Train • Advise • Support • Perform</span></div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',l);
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
+    try{localStorage.setItem('fidel-lang',l);}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
+  try{var s=localStorage.getItem('fidel-lang');if(s==='en'||s==='fr')setLang(s);}catch(e){}
+})();
+</script>
+</body>
+</html>
